@@ -58,7 +58,7 @@
                 //echo "CLicked";
 
                 //1. Get the DAta from Form
-                $id=$_POST['id'];
+                $id=(int)$_POST['id'];
                 $current_password = md5($_POST['current_password']);
                 $new_password = md5($_POST['new_password']);
                 $confirm_password = md5($_POST['confirm_password']);

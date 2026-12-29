@@ -17,3 +17,9 @@ PHP, MySQL, HTML, CSS, JavaScript (jQuery)
 2. Copy this project into `htdocs`.
 3. In phpMyAdmin, create a database named `mfors` and import `db/mfors.sql`.
 4. Open `http://localhost/<folder-name>/`.
+
+## Earlier versions
+- [`versions/food-order`](versions/food-order): another take on the ordering system, with screenshots
+- [`versions/college-project`](versions/college-project): a smaller college project
+
+These are separate apps with their own databases.

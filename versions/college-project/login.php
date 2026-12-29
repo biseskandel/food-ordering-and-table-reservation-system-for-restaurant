@@ -3,7 +3,7 @@ include 'includes/header.php';
 include 'includes/dbconnection.php'; 
 
 if(isset($_POST['login'])) {
-    $email = $_POST['email'];
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
     $password = md5($_POST['password']); // Encrypt password
     $qry = "SELECT * FROM users WHERE email = '$email' AND password = '$password'";
     $result = mysqli_query($conn, $qry);
