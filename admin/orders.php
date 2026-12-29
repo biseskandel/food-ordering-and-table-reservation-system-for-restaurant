@@ -22,7 +22,7 @@
 		
 		if(isset($_GET['page'])) {
 			
-			$page = $_GET['page'];
+			$page = max(1, (int)$_GET['page']);
 			
 		}else{
 			
@@ -73,7 +73,7 @@
 								<td>".$row['contact_number']."</td>
 							</tr>";
 					
-					$get_data = $db->query("SELECT * FROM items WHERE order_id='".$oid."'");
+					$get_data = $db->query("SELECT * FROM items WHERE order_id='".$db->real_escape_string($oid)."'");
 					
 					while($data = $get_data->fetch_assoc()) {
 						

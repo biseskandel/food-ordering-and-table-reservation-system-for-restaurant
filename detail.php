@@ -18,7 +18,7 @@
 			
 			if($fid != "") {
 				
-				$get_detail = $db->query("SELECT * FROM food WHERE id='".$fid."' LIMIT 1");
+				$get_detail = $db->query("SELECT * FROM food WHERE id='".$db->real_escape_string($fid)."' LIMIT 1");
 				
 				if($get_detail->num_rows) {
 					

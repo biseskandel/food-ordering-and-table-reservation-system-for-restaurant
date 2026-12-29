@@ -97,7 +97,7 @@
 		
 		foreach ($_SESSION["cart_array"] as $each_item) { 
 			$item_id = $each_item['item_id'];
-			$sql = $db->query("SELECT * FROM food WHERE id='$item_id' LIMIT 1");
+			$sql = $db->query("SELECT * FROM food WHERE id='".(int)$item_id."' LIMIT 1");
 			while ($row = $sql->fetch_assoc()) {
 				
 				$foodName = $row['food_name'];

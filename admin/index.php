@@ -16,7 +16,7 @@
 			
 			if($user != "" && $pass != "") {
 				
-				$verify = $db->query("SELECT * FROM admin WHERE username='$user' AND password='$pass' LIMIT 1");
+				$verify = $db->query("SELECT * FROM admin WHERE username='".$db->real_escape_string($user)."' AND password='$pass' LIMIT 1");
 				
 				if($verify->num_rows) {
 					

@@ -17,7 +17,7 @@
 		
 		if(isset($_GET['page'])) {
 			
-			$page = $_GET['page'];
+			$page = max(1, (int)$_GET['page']);
 			
 		}else{
 			
@@ -87,7 +87,7 @@
 		
 		if($delete != "") {
 			
-			$sql = $db->query("DELETE FROM reservation WHERE reserve_id='".$delete."'");
+			$sql = $db->query("DELETE FROM reservation WHERE reserve_id='".$db->real_escape_string($delete)."'");
 		
 			if($sql) {
 				

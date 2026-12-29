@@ -23,7 +23,7 @@
 				
 				$id = $arr_id[0];
 				
-				$order = $db->query("SELECT * FROM basket WHERE id='".$id."' LIMIT 1"); 
+				$order = $db->query("SELECT * FROM basket WHERE id='".$db->real_escape_string($id)."' LIMIT 1"); 
 				
 				if($order->num_rows) {
 					
@@ -55,7 +55,7 @@
 								<td>".$row['contact_number']."</td>
 							</tr>";
 							
-					$get_data = $db->query("SELECT * FROM items WHERE order_id='".$id."'");
+					$get_data = $db->query("SELECT * FROM items WHERE order_id='".$db->real_escape_string($id)."'");
 					
 					
 					while($data = $get_data->fetch_assoc()) {
@@ -122,7 +122,7 @@
 				$stat_id = $stat_arr[1];
 				$stat_name = $stat_arr[0];
 				
-				$update = $db->query("UPDATE basket SET status='".$stat_name."' WHERE id='".$stat_id."' LIMIT 1");
+				$update = $db->query("UPDATE basket SET status='".$db->real_escape_string($stat_name)."' WHERE id='".$db->real_escape_string($stat_id)."' LIMIT 1");
 				
 				if($update) {
 					
