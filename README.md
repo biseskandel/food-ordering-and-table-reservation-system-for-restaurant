@@ -1,0 +1,19 @@
+# 🍽️ Food Ordering and Table Reservation System
+
+A restaurant website built with PHP and MySQL.
+
+## Features
+- Browse the menu and view dish details
+- Add dishes to a basket and place orders
+- Reserve a table
+- Photo gallery
+- Admin panel to manage food, orders and reservations
+
+## Built with
+PHP, MySQL, HTML, CSS, JavaScript (jQuery)
+
+## Run it locally
+1. Install [XAMPP](https://www.apachefriends.org/) and start Apache and MySQL.
+2. Copy this project into `htdocs`.
+3. In phpMyAdmin, create a database named `mfors` and import `db/mfors.sql`.
+4. Open `http://localhost/<folder-name>/`.
