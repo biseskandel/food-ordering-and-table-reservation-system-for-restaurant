@@ -23,3 +23,6 @@ PHP, MySQL, HTML, CSS, JavaScript (jQuery)
 - [`versions/college-project`](versions/college-project): a smaller college project
 
 These are separate apps with their own databases.
+
+## Contact
+Email: [biseskandel@gmail.com](mailto:biseskandel@gmail.com)
