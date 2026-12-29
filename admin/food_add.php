@@ -27,7 +27,7 @@
 				
 				if(in_array($ext[1], $allowed_ext)) {
 					
-					$check = $db->query("SELECT * FROM food WHERE food_name='".$name."' LIMIT 1");
+					$check = $db->query("SELECT * FROM food WHERE food_name='".$db->real_escape_string($name)."' LIMIT 1");
 					
 					if($check->num_rows) {
 						
@@ -35,7 +35,7 @@
 						
 					}else{
 						
-						$insert = $db->query("INSERT INTO food(food_name, food_category, food_price, food_description) VALUES('".$name."', '".$cat."', '".$price."', '".$desc."')");
+						$insert = $db->query("INSERT INTO food(food_name, food_category, food_price, food_description) VALUES('".$db->real_escape_string($name)."', '".$db->real_escape_string($cat)."', '".$db->real_escape_string($price)."', '".$db->real_escape_string($desc)."')");
 						
 						if($insert) {
 							

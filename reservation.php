@@ -19,7 +19,7 @@
 			
 			if($guest != "" && $email && $phone != "" && $date_res != "" && $time != "" && $suggestions != "") {
 				
-				$check = $db->query("SELECT * FROM reservation WHERE no_of_guest='".$guest."' AND email='".$email."' AND phone='".$phone."' AND date_res='".$date_res."' AND time='".$time."' LIMIT 1");
+				$check = $db->query("SELECT * FROM reservation WHERE no_of_guest='".$db->real_escape_string($guest)."' AND email='".$db->real_escape_string($email)."' AND phone='".$db->real_escape_string($phone)."' AND date_res='".$db->real_escape_string($date_res)."' AND time='".$db->real_escape_string($time)."' LIMIT 1");
 				
 				if($check->num_rows) {
 					
@@ -27,7 +27,7 @@
 					
 				}else{
 					
-					$insert = $db->query("INSERT INTO reservation(no_of_guest, email, phone, date_res, time, suggestions) VALUES('".$guest."', '".$email."', '".$phone."', '".$date_res."', '".$time."', '".$suggestions."')");
+					$insert = $db->query("INSERT INTO reservation(no_of_guest, email, phone, date_res, time, suggestions) VALUES('".$db->real_escape_string($guest)."', '".$db->real_escape_string($email)."', '".$db->real_escape_string($phone)."', '".$db->real_escape_string($date_res)."', '".$db->real_escape_string($time)."', '".$db->real_escape_string($suggestions)."')");
 					
 					if($insert) {
 						

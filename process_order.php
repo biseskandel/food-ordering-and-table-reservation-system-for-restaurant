@@ -19,7 +19,7 @@
 			
 			if($name != "" && $addr != "" && $email != "" && $phone != "" && $food != "" && $price != "") {
 				
-				$insert = $db->query("INSERT INTO basket(customer_name, contact_number, address, email, total, status, date_made) VALUES('".$name."', '".$phone."', '".$addr."', '".$email."', '".$price."', 'pending', NOW())");
+				$insert = $db->query("INSERT INTO basket(customer_name, contact_number, address, email, total, status, date_made) VALUES('".$db->real_escape_string($name)."', '".$db->real_escape_string($phone)."', '".$db->real_escape_string($addr)."', '".$db->real_escape_string($email)."', '".$db->real_escape_string($price)."', 'pending', NOW())");
 				
 				if($insert) {
 					
@@ -33,7 +33,7 @@
 							
 							$exp = explode("-", $value);
 							
-							$values .= "('".$ins_id."', '".$exp[0]."', '".$exp[1]."'),";
+							$values .= "('".$ins_id."', '".$db->real_escape_string($exp[0])."', '".(int)($exp[1] ?? 0)."'),";
 							
 						}
 						
@@ -84,7 +84,7 @@
 					  }
 			}
 			
-			$sql = $db->query("SELECT * FROM food WHERE id='$item_to_adjust' LIMIT 1");
+			$sql = $db->query("SELECT * FROM food WHERE id='".(int)$item_to_adjust."' LIMIT 1");
 			while ($row = $sql->fetch_assoc()) {
 				
 				$price = $row['food_price'];
